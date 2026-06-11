@@ -1,13 +1,10 @@
 // ============================================================
-// AI RulePay - Utility Functions
+// AI RulePay - Utility Functions (zero external dependencies)
 // ============================================================
 
-import { clsx, type ClassValue } from "clsx";
-import { twMerge } from "tailwind-merge";
-
-/** Merge Tailwind classes safely */
-export function cn(...inputs: ClassValue[]) {
-  return twMerge(clsx(inputs));
+/** Simple class name join */
+export function cn(...classes: (string | undefined | null | false)[]): string {
+  return classes.filter(Boolean).join(" ");
 }
 
 /** Format currency */
@@ -32,22 +29,4 @@ export function getScoreLabel(score: number): string {
 /** Simulate async delay */
 export function delay(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
-}
-
-/** Generate SVG path from data points */
-export function dataToPath(data: number[], width = 100, height = 100, padding = 10): string {
-  const max = Math.max(...data);
-  return data
-    .map((val, i) => {
-      const x = (i / (data.length - 1)) * width;
-      const y = height - (val / max) * (height - padding * 2) - padding;
-      return `${i === 0 ? "M" : "L"} ${x} ${y}`;
-    })
-    .join(" ");
-}
-
-/** Generate area path (closed) */
-export function dataToArea(data: number[], width = 100, height = 100, padding = 10): string {
-  const linePath = dataToPath(data, width, height, padding);
-  return `${linePath} L ${width} ${height} L 0 ${height} Z`;
 }
