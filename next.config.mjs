@@ -1,11 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
-  output: "export",
-  images: {
-    unoptimized: true,
-  },
-  // Demo 项目：跳过构建期的类型/Lint 阻塞，确保部署顺畅
+  // Vercel 原生支持 Next.js SSR，不需要 output: "export"
   eslint: {
     ignoreDuringBuilds: true,
   },
